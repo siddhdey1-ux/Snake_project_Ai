@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SnakeAI</title>
+<link rel="stylesheet" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAJQAlAMBEQACEQEDEQH/xAAbAAEAAgMBAQAAAAAAAAAAAAAABAUCAwYBB//EADcQAAEDAgMFBQYGAgMAAAAAAAEAAgMEEQUSIQYxQVFhEyIycZEUQoGhwdEjM1JigrEHJBU0cv/EABoBAQACAwEAAAAAAAAAAAAAAAACAwEEBQb/xAAwEQACAQMDAwIEBgIDAAAAAAAAAQIDBBESITEFQVETIjKRsdFhcYGhwfAV4RQ0Qv/aAAwDAQACEQMRAD8A+4oAgCAIAgCAIAUBr7RufLnbm5X1UdW+AZhSB6dyAwdI1pGZwHmbKOccgyBuLqQPUAQBAEAQBAEAQBAEAQBAEBzu0WLywSNoaEOdUSWBLN4J3AdfouPf3k1L/j0fif8AcE4ruylbgeIl2Z1RSGp3mHte+Ol+a5/+KqPfUtX7/P8Av5ku2cbG+n2gxGmLKeUMdldkcZAczT1SPU7mlF02steeRpTZuqNpK6J7GsZAb6uu06D1WYdZuGvcl/f1MumkQRRVuJtNVPURRMLvzal2jj+0KulaVrterUls/Jhc4SJuH1ddglSyDEXB9LL4HsdmbbmDw8ltUalaxmo1XmD7/wA/6MNZOvaQWgg6FegKz1ZAQBAEAQBAEAQBAEAQHhNgTyQHEUExkqcRxEk9rHC+Rrt+W+l/gF5izqa6lWu+UvqXwjmSicPsnjk42krBJC+u7d+WmleSzsbE98M1uTpx056ro1relRt3OKWrHPdvz+ZfGUqlRRb28eEd3jzB/wA1oBchjnW5rkdVwrjPfCNaBX1jTo7ja2i5nYskVv8AkqvqsOdhU9K6P2WMxZYifzNCbW/Sctj8F6yFKnVqLUspRWldvz/TYlGThT9u27LrBMTl2g2cr6irgjicx5kYxm5tjuHw09VRcpYr03wkpL8H/URmvbGTOp2dqHVGEQOebubdhPkbLc6bVdS2i322+Rry2ZaLfMBAEAQBAEAQBAEAQBAQ8TroaCmdJM7fcNbxcei1rq5hb03KZlLJxeE1baKovJHnhe3JI3mF5WyuFQnvvFrDLd+xOYNnsPqH1tGztal25oZY/E2C6Eq9nTSkpuWOI9k/kWSrTaxjBpihmqnyVMxGeU5ieS5NSUq03OXLEY4RnLQl7CC4aqv02iTRridh1XStocbiu2Fx7J+XNYX3HoupbXVJwVKs3HTw1z/JXGcqbeDZWVVBTYf7BhDSY3WzuAtoOAFlm6uKMabpUW5OXLYlOU2m+xY7KVsPs5oicswcXi+5w6Lc6PcQ9P0Xzl/qVTW+TpF3CAQBAEAQBAEAQBAEAQHH7QTOdjLmSeBjQGDzXlOsSk7jD4S2LqZDsOS5JaYhjG6hoHkFnLGDKmlqInlryHNOrTb5KSljgysmypqZnxO7MAE7rLOtsNmhjDkAlLZHD3rKDfgxjyZBoG4ALAwSaKNwnZK0eE3B6q6jqjNSj2GEdk03Avvsvcxba3NQyUgEAQBAEAQBAEAQBAVON4M3EgJI3Bk7BYE7ndCudf2CuVqjtJEk8HLzQ1VC7JWROaOD7aeq8xXtatF4nHH0+ZdGZ5nc6PNCWl3IqhJZ9xZHS3uV9Vi5pbCSimz8mkevULbp2nqfDJG1G017xZlUYoIJo4/ZpntkaC17bWvyVk+nuKy5r9zLsmu6JtO6WRuaWMRg7m3uVozjFPEdzWmox2TyWNNSF7hmBceDQFZSpSm8JZZHZcl3RYc4ObJOALbmD6rvWfTHFqdX5fcqnV7ItF3CgIAgCAIAgCAIAgCAIAgMXMa9uV4DhyI0WHFNYYOZxrBBTNfWUJyNALpIydLdPsuBf9Lik6lLbyvsWRl2KS8FVGGvDXj9JXBTlB5RsQm47pnrYext2YGUbg47vIlbtK7jOHp1uDchcKotFb5kqgnpe2Dql5awcQLhX0unQlPOv2kJWssZpvJ1lFNSPYG0r2HTcN/3Xo6MacI6aZz6lOpH40SxuV5UeoAgCAIAgCAIAgCAIAgCAICr2mNsDq7byy3qtO//AOtP8iUeT5/TU888gZC3vEX32Xk85L+S2psH0D6qUv8A2A6eqYRLT5Oqw+ipX4YyF8EZjue7l6r03ToRlapSXn6lUqk6c8weCukwIw18YglkED72IPejPD4K90Gp5T2N6N9qpPUt1+5c0QqYgYqh4lA8Mo0J6ELYgmtmaFV05e6Cx+BMUyoIAgCAIAgCAIAgCAIAgCAgY6zPhNSP2E+i07+Oq2mvwMrk4rD3ltWywFzduq8gnuXxe5fRQVErQ4GJrTxuT8ldGEpLJZkusNYIqfs8xdlJ1K9H0xpUdPhmvUW5MXSKwgCAIAgCAIAgCAIAgCAIAgCA1zsEsT4zue0tPxUZx1RcX3B85jLopWn3mO/orwi22ZejrKSQC7OB8K26cuxaT6eQRvu7QFdKyrenU34ZXOOUTgvQGueoAgCAIAgCAIAgCAIAgMJHtjaXPcGtG8k2AWHJRWWCmq9paOElsIdOf26N9Vyq3V6NP4FqJKDZWS7VVh/JpYW/+iT9lpvrVR8RS/XP2JaERjtdiAdYw0/llP3RdXreES9NFY+QyvdIWhpe4uIHMrjTlqk5eTJeUz3mCNwaHXaNzrKSZauCY2nqpAMz2xtPEHMQrlTm+WMl3TStLGxl4MgGoJ1PVentLhVKay9zWnHDJC3CAQBAEAQBAEAQBALoCJW4hSUbSaiojjtrYu19FRWuaVL45JGUjhcSxibGKp5cS2ljP4UY49TzK8zf3kriWH8Pj7liWDR/S55k1vmjYe84Dos6WwR5JWyOaGAkk8lYk1yZJYFtOSrMF9Qf9KLyVi4Lo8F03wjyW2uDBU7RxnsYZ2uIfG+wINiAVVWykpJ4ZGXBrwvaOaEiOuvLHfx+837rdtOq1INRrbrz3KnHwdXBKyaNskTg5jhcOG4r0UJxqRUovKZWbFMBAEAQBAEB4SGgk7hvQHHYptG+qkfDh7uzgBIMo0c/y5Bedvupyk/To7Lz9ixR8nPVzz2ZJN3OOp5rjx3lkka6EjvtG/es1ASJQ58bmtIBO4qC53BAFPKTbIVdqQJVPTCMZn+P+lXKWQb1AHQ04yU0bRwaFauC5cFjHUR5GgmxAtqtiM1jcYKnaKujFM2IcXi6hJqeyIT4OfE7DpcjzVLpSIZOh2UxAx1PsrnZopAS3Xwu+xXT6XdSp1PSlw/2ZGUTsF6YrCAIAgCAIDndtq91JhjYY3WfUuyfxtc/T1XN6nWdOkor/wBbfoSitzj6Uf67bLy0uSwwrQSwealTBEjkMTw5u8b1OSygT4po5AMp15KppoG0qIPEBJoIHTzjTuN1J+ilFbkorJeCHtH927XcwrFHOxaSfYIx45JXaa9+wVypRInM4rUQ1NYI6doFPDoCPedxKhUaisIrbyyNkb+kKjU/JglYaMtbE6MAW10RSaeSSW59CYbi/Ne6W6ya7MlkBAEAQBAcb/kJj/8ARk9wZx8dPsuL1dP2P8ycDm6KS7Oz4jcuBNdyZvkZnbbjwUYvDyCvfEWOIO9bGE90YyYZXcASeixgybY3TjwB/oo4Rkm08VS8jtLNbzI19FFxQLWGoMEeSJjQPJFhE08E6hxGGPtHVkjYzYFt+Sup4TGryV2KY3JXNNNRhzIT4nnQuH0ClKaRByyVAzwusQC08lS9NREcYJCoMlthdE9pa+3feQMp4A8VdSpuc1FdyaWFlnasFhbkvbR4waxksgIAgCAICvxzDWYpQSU7zZ3iY63hcN32+K17q3Vem4Myng+YzRy0lQ+KVvZzRus5p5rys6coScZLdFqJUFS2SwksH8+BWvKOAbntDtHALCbXAI74bSBkZNrXvfcrlU9uWYwZgVDPDJ809SDG47apDwwv1IvwWcxxkbmR9od4pbDoVH1I+BuanxZXtJcXEmxusqplMYJDQGiwCobbMmQYZHBjRmJ4BEzJZ4dQNaO0lGZ7TYN/Sppd2TjHHJNop+3xenggPda4ueRxsLrc6etV1FLsRqS2wdWF601z1AEAQBAEBErZ3xFrW6A+8q6kmuDKRz+L4ZHiYzvcWzhtg+179Cufc20a+758kk8HKV2F1VE4iWIuZwkbq0/ZcWrbVKT9y2J5NENS+MWvmHVazinwCXHURPO8AneCq3BoG7rw4LBkxyfi57aAWCln24MYM2sc7RoJ8goGTa2iqJCLROFjvdp/aksmdLZKpsNzi8r7G5GVo+qKOSSgTL0tE33W+WpKlsiWUitq68yOf2X4bHDvcyot5ZW5ZLLZhjonOrA3xjKwEb28T6ru9LoOmnVkt39CuTydeDcX+S7qKz1ZAQBAEAQGLmNeLOAI6rDWQRpKGN18pLfmq3SXYzk0uoX7gWkKLpMzkravZymqCTJStDv1Rmx+S1alhSnzEypFZNsg25MT5m+bQ5asulxfDZnUam7NYjB+RWFv8SFTLpc+0v2M6zezDccYfzqaQbu/Gb/IKH+Lq+UZVTB5LJV03dqJ6JpG8MDifRa9S2jSXvmvqSVR+CM7E5ho3I7rkt9VqSlFfCZ1s0Prah1/xCM2/Loq8mNTIskrW6vJ8uJWVCUiOS0wTBJ8Te2aqaYqMa23Ok8unVdex6e5vVPj6kHI7SClhhaAxgsN3Sy9BGEY7Ihk3qYCAIAgCAIAgCAIAgCA8d4SsMHIbQYlVGrmpmSGOKPSzNCfMrzPVLytGrKknhImkUXXiVySwxe49FKKyyJFlneYy6+7gFs+nFRyYbOy2cwShdTR1c0ZmkNiBJq0eQXetLOkoRqNZb8/wRbOmAsAAuoRPUAQBAEAQH//2Q==">
+<!-- ✅ PASTE THIS HERE -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f5f5f5;
+  }
+
+  nav {
+    background-color: #000;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+
+  nav a:hover {
+    color: #00bfff;
+    transform: scale(1.08);
+  }
+
+  .nav-left {
+    display: flex;
+    align-items: center;
+  }
+
+  .logo-icon {
+    width: 28px;
+    height: 28px;
+    margin-right: 10px;
+    border-radius: 5px;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+  }
+
+  .username {
+    color: orange;
+    font-weight: 600;
+    margin-left: 10px;
+    font-size: 16px;
+  }
+
+  .username:hover {
+    color: #ffd700;
+    transform: scale(1.05);
+  }
+
+  .logout-btn {
+    background-color: #ff4747;
+    padding: 8px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    margin-left: 10px;
+    transition: all 0.3s ease;
+  }
+
+  .logout-btn:hover {
+    background-color: #ff6b6b;
+    transform: scale(1.08);
+  }
+
+  footer {
+    background-color: #000;
+    color: white;
+    padding: 50px 20px;
+    margin-top: 60px;
+  }
+
+  .footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    text-align: left;
+  }
+
+  .footer-section {
+    flex: 1 1 250px;
+    margin: 15px;
+  }
+
+  .footer-section h3 {
+    color: #00bfff;
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .footer-section p, .footer-section a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .footer-section a:hover {
+    color: #00bfff;
+  }
+
+  .social-icons {
+    margin-top: 10px;
+  }
+
+  .social-icons a {
+    color: white;
+    font-size: 18px;
+    margin-right: 15px;
+    transition: 0.3s;
+  }
+
+  .social-icons a:hover {
+    color: #00bfff;
+    transform: scale(1.1);
+  }
+
+  .footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 13px;
+    color: #aaa;
+    border-top: 1px solid #333;
+    padding-top: 15px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTx32G1N6sJDn2xH4no5KE0HJHs2IiuUtYPbw&s"
+         class="logo-icon">
+
+    <a href="{{ url_for('home') }}"
+       style="font-size:20px; font-weight:700; color:#00bfff;">
+       SnakeAI
+    </a>
+  </div>
+
+  <div class="nav-right">
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('about') }}">About</a>
+    <a href="{{ url_for('snake') }}">Let's Play</a>
+    <a href="{{ url_for('feedback') }}">Feedback</a>
+
+    {% if 'username' in session %}
+      <span class="username">👋 {{ session['username'] }}</span>
+      <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+    {% endif %}
+  </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-section">
+      <h3>About SnakeAI</h3>
+      <p>A futuristic evolution of the classic Snake—powered by intelligent movement, speed adaptation, and predictive AI mechanics.</p>
+    </div>
+
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a href="{{ url_for('home') }}">Home</a><br>
+      <a href="{{ url_for('about') }}">About</a><br>
+      <a href="{{ url_for('snake' ) }}">Let's Play</a><br>
+      <a href="{{ url_for('feedback') }}">Feedback</a><br>
+    </div>
+
+    <div class="footer-section">
+      <h3>Connect With Us</h3>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 ObjectAI — All Rights Reserved.
+  </div>
+</footer>
+
+</body>
+</html>

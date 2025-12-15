@@ -1,0 +1,316 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ORANGE LINE BELOW NAVBAR -->
+<div style="width:100%; height:2px; background:#007bff; margin-top:10px;"></div>
+
+<style>
+  body {
+    background: #000; 
+    color: #ccc;
+  }
+
+  .section {
+    padding: 60px 40px;
+  }
+
+  /* HEADINGS */
+  h1, h2 {
+    color: #00bfff;
+  }
+
+  /* HOVER ANIMATION COMMON */
+  .hover-scale {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .hover-scale:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(0,180,255,0.4) !important;
+  }
+
+  /* FUTURE GOALS SECTION */
+  .goals-box {
+    background: linear-gradient(135deg, #00141f, #000);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0,180,255,0.2);
+  }
+
+  .goals-img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 20px;
+  }
+
+  /* EXPERIENCE SECTION */
+  .experience-box {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .experience-box img {
+    width: 45%;
+    height: 280px;
+    border-radius: 15px;
+    object-fit: cover;
+    box-shadow: 0 0 20px rgba(0,180,255,0.3);
+  }
+
+  .experience-text {
+    width: 50%;
+    line-height: 1.7;
+    color: #aaa;
+  }
+
+  /* CORE VALUES */
+  .values-box {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .values-box img {
+    width: 45%;
+    height: 280px;
+    border-radius: 15px;
+    object-fit: cover;
+    box-shadow: 0 0 20px rgba(0,180,255,0.3);
+  }
+
+  .values-text {
+    width: 50%;
+    line-height: 1.7;
+    color: #aaa;
+  }
+
+  /* TEAM SECTION */
+  .team-cards {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .team-card {
+    width: 280px;
+    padding: 25px;
+    background: #0b0b0b;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #111;
+    box-shadow: 0 0 12px rgba(0,180,255,0.15);
+  }
+
+  .team-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 2px solid #00bfff;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    margin-top: 60px;
+  }
+
+  .test-row {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+
+  .test-card {
+    width: 300px;
+    padding: 20px;
+    background: #0d0d0d;
+    border-radius: 12px;
+    border: 1px solid #111;
+    box-shadow: 0 0 15px rgba(0,180,255,0.15);
+  }
+
+  .test-card p {
+    color: #bbb;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .test-card h4 {
+    margin-top: 15px;
+    color: #00bfff;
+  }
+
+  /* FEEDBACK BOX */
+  .message-box {
+    margin-top: 40px;
+    padding: 30px;
+    background: #111;
+    border-left: 4px solid #00bfff;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .message-box a {
+    text-decoration: none;
+    padding: 12px 25px;
+    background: #00bfff;
+    color: black;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+</style>
+
+<!-- ABOUT SECTION -->
+<div class="section">
+  <h1>About Our SnakeAI</h1>
+  <p style="font-size:17px; line-height:1.7;">
+    SnakeAI began as a simple idea:
+   “What if gamers could experience AI not just as a tool, but as a companion?”
+    A system that learns, reacts, adapts, and evolves with every interaction—just like players do.
+
+    What started as a small side project quickly turned into one of our most exciting builds. SnakeAI was born from endless tests, failed experiments, and late-night brainstorming sessions where innovation met pure passion for gaming + AI.
+    The game also sharpens your focus and reaction speed because every move requires attention and quick thinking. Even though it looks simple, the logic behind it involves path-planning, collision detection, grid mechanics, and game-loop optimization — giving us hands-on experience in building real-time interactive systems.
+
+    SnakeAI also helps in understanding how AI agents can navigate environments, make decisions, and handle dynamic obstacles, which connects directly to real-world robotics and game AI development
+  </p>
+</div>
+
+<!-- FUTURE GOALS -->
+<div class="section">
+  <h2>Our Future Goals</h2>
+
+  <div class="goals-box hover-scale">
+    <ul style="font-size:17px; line-height:1.7; color:#ccc;">
+      <li>Build an auto-learning snake with pattern recognition</li>
+      <li>Create global multiplayer tournaments</li>
+      <li>Develop Mobile & PC Pro versions</li>
+      <li>Add new maps, bosses & environments</li>
+      <li>Control the snake using simple voice instructions</li>
+      <li>Allow other developers to integrate the SnakeAI engine into their games.</li>
+    </ul>
+
+    <img class="goals-img hover-scale" src="https://images.pexels.com/photos/257904/pexels-photo-257904.jpeg">
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="section">
+  <h2>Our Experiences</h2>
+  <div class="experience-box">
+    <div class="experience-text">
+      <p>
+        Our team has years of experience in AI development, game mechanics, 
+        UI/UX design and digital optimization.  
+        SnakeAI is built on passion and modern technology.
+        Our journey building SnakeAI has been full of experiments, challenges, and exciting discoveries. We started with a simple idea—creating an AI that could survive, learn, and react like a real player. But as we built deeper, we realised how complex real-time decision making actually is. We spent countless hours refining how the AI thinks every millisecond, how it predicts danger, and how it makes the safest move without slowing the game.
+      </p>
+    </div>
+
+    <img class="hover-scale" src="https://images.pexels.com/photos/3861964/pexels-photo-3861964.jpeg">
+  </div>
+</div>
+
+<!-- CORE VALUES -->
+<div class="section">
+  <h2>Our Core Values</h2>
+  <div class="values-box">
+    <div class="values-text">
+      <ul>
+        <li>Innovation in every update</li>
+        <li>Player-first experience</li>
+        <li>Clean, fast and adaptive gameplay</li>
+        <li>High performance AI decisions</li>
+      </ul>
+    </div>
+
+    <img class="hover-scale" src="https://images.pexels.com/photos/3184357/pexels-photo-3184357.jpeg">
+  </div>
+</div>
+
+<!-- TEAM SECTION -->
+<div class="section">
+  <h2>Meet Our Team</h2>
+
+  <div class="team-cards">
+
+    <div class="team-card hover-scale">
+      <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg">
+      <h3 style="color:white;">Siddharth</h3>
+      <p style="color:#aaa;">Founder • Developer</p>
+    </div>
+
+    <div class="team-card hover-scale">
+      <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg">
+      <h3 style="color:white;">Aarav</h3>
+      <p style="color:#aaa;">Game Designer</p>
+    </div>
+
+    <div class="team-card hover-scale">
+      <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg">
+      <h3 style="color:white;">Riya</h3>
+      <p style="color:#aaa;">UI/UX Specialist</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- TRUSTED BY PEOPLE -->
+<div class="section testimonials">
+  <h2>Trusted By People</h2>
+
+  <div class="test-row">
+    <div class="test-card hover-scale">
+      <p>“SnakeAI is unbelievably smooth and futuristic! Loved it.”</p>
+      <h4>— Aditya</h4>
+    </div>
+
+    <div class="test-card hover-scale">
+      <p>“A next-level AI game. The speed adapts perfectly.”</p>
+      <h4>— Krisha</h4>
+    </div>
+
+    <div class="test-card hover-scale">
+      <p>“Beautiful UI and smart controls. Highly recommended.”</p>
+      <h4>— Manav</h4>
+    </div>
+  </div>
+
+  <div class="test-row">
+    <div class="test-card hover-scale">
+      <p>“One of the best Snake versions I have ever played.”</p>
+      <h4>— Rohan</h4>
+    </div>
+
+    <div class="test-card hover-scale">
+      <p>“AI behaviour feels so real! Great project.”</p>
+      <h4>— Diya</h4>
+    </div>
+
+    <div class="test-card hover-scale">
+      <p>“Smooth, modern and highly addictive!”</p>
+      <h4>— Mehul</h4>
+    </div>
+  </div>
+</div>
+
+<!-- FEEDBACK BOX -->
+<div class="section">
+  <div class="message-box">
+    <h3 style="color:white;">Want to share something with us?</h3>
+    <a href="{{ url_for('feedback') }}">Go to Feedback Form</a>
+  </div>
+</div>
+
+<!-- ORANGE LINE ABOVE FOOTER -->
+<div style="width:100%; height:2px; background:#007bff; margin-top:20px;"></div>
+
+{% endblock %}

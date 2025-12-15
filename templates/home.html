@@ -1,0 +1,347 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+/* ----- HERO SECTION ----- */
+.hero {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #000000, #06281b, #000000);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 60px;
+}
+
+.hero h1 {
+    font-size: 70px;
+    font-weight: 900;
+    color: #00ff66;
+}
+
+.hero p {
+    font-size: 20px;
+    max-width: 600px;
+    margin-top: 20px;
+    opacity: 0.8;
+}
+
+.hero-buttons {
+    margin-top: 30px;
+}
+
+.hero-buttons a {
+    padding: 14px 28px;
+    background: #00ff66;
+    color: black;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 10px;
+    margin-right: 15px;
+}
+
+.hero-buttons a:nth-child(2) {
+    background: transparent;
+    border: 2px solid #00ff66;
+    color: #00ff66;
+}
+
+/* ----- GAMING INTRO SECTION ----- */
+.snake-intro {
+    width: 100%;
+    padding: 80px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #040404, #0b2e17, #02140b);
+    border-radius: 20px;
+    margin-top: 40px;
+    box-shadow: 0 0 25px rgba(0,255,90,0.2);
+    color: white;
+}
+
+.snake-intro h1 {
+    font-size: 50px;
+    font-weight: 800;
+}
+
+.snake-intro h1 span {
+    color: #00ff66;
+}
+
+.snake-intro p {
+    margin-top: 20px;
+    font-size: 18px;
+    max-width: 500px;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+.intro-buttons {
+    margin-top: 30px;
+}
+
+.play-btn, .learn-btn {
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-right: 10px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.play-btn {
+    background: #00ff66;
+    color: black;
+}
+
+.learn-btn {
+    border: 2px solid #00ff66;
+    color: #00ff66;
+}
+
+.intro-graphic img {
+    width: 280px;
+    filter: drop-shadow(0 0 15px #00ff66);
+}
+
+/* ----- FEATURES SECTION ----- */
+.features {
+    text-align: center;
+    margin-top: 80px;
+    color: white;
+}
+
+.features h2 {
+    font-size: 40px;
+    margin-bottom: 30px;
+    color: #00ff66;
+}
+
+.feature-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.feature-cards .card {
+    width: 300px;
+    padding: 20px;
+    background: #0e0e0e;
+    color: white;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,255,90,0.1);
+    transition: 0.3s ease;
+}
+
+/* ⭐ HOVER EFFECT */
+.feature-cards .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px rgba(0,255,120,0.35);
+}
+
+.feature-cards img {
+    width: 80px;
+    margin-bottom: 15px;
+}
+
+/* ----- RESOURCES SECTION ----- */
+.resources {
+    text-align: center;
+    margin-top: 80px;
+    color: white;
+}
+
+.resources h2 {
+    color: #00ff66;
+    font-size: 40px;
+}
+
+.resource-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.resource-cards .card {
+    width: 300px;
+    padding: 20px;
+    background: #0f0f0f;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,255,90,0.1);
+    color: white;
+    transition: 0.3s ease;
+}
+
+/* ⭐ HOVER EFFECT */
+.resource-cards .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px rgba(0,255,120,0.35);
+}
+
+/* ----- FAQ ----- */
+.faq {
+    margin-top: 80px;
+    color: white;
+    padding-bottom: 50px;
+}
+
+.faq h2 {
+    text-align: center;
+    font-size: 40px;
+    color: #00ff66;
+}
+
+/* CSS FAQ - Smaller + Click to expand */
+details {
+    background: #0e0e0e;
+    margin: 20px 0;
+    padding: 15px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+summary {
+    font-size: 18px;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+summary::after {
+    content: "▼";
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+/* Rotate arrow when open */
+details[open] summary::after {
+    transform: rotate(180deg);
+}
+
+details p {
+    margin-top: 10px;
+    font-size: 16px;
+    opacity: 0.8;
+}
+
+</style>
+
+<!-- =============== HERO SECTION =============== -->
+<div class="hero">
+    <h1>SnakeAI 🐍</h1>
+    <p>
+        The next-generation AI-enhanced Snake game.  
+        Smarter decisions, adaptive speed & futuristic design.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="{{ url_for('snake') }}">Let's Discover</a>
+        <a href="{{ url_for('about') }}">Know More</a>
+    </div>
+</div>
+
+<!-- =============== GAMING INTRO SECTION =============== -->
+<section class="snake-intro">
+    <div class="intro-content">
+        <h1>Welcome to <span>SnakeAI</span></h1>
+        <p>
+            A futuristic evolution of the classic Snake—powered by intelligent movement,  
+            speed adaptation, and predictive AI mechanics.
+        </p>
+
+        <div class="intro-buttons">
+            <a href="{{ url_for('snake') }}" class="play-btn">Play Now</a>
+            <a href="{{ url_for('about') }}" class="learn-btn">Learn More</a>
+        </div>
+    </div>
+
+    <div class="intro-graphic">
+        <img src="https://cdn-icons-png.flaticon.com/512/188/188918.png">
+    </div>
+</section>
+
+<!-- =============== FEATURES SECTION =============== -->
+<div class="features">
+    <h2>Features</h2>
+
+    <div class="feature-cards">
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png">
+            <h3>AI Movement</h3>
+            <p>Smart pathfinding that adapts to every move.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://thumbs.dreamstime.com/b/human-figure-motion-runs-energetically-expressed-glowing-digital-lines-vibrant-colors-illustrating-speed-vitality-405845499.jpg">
+            <h3>Dynamic Speed</h3>
+            <p>Snake increases speed based on difficulty level.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3208/3208707.png">
+            <h3>Advanced Controls</h3>
+            <p>Smooth keyboard & gesture control support.</p>
+        </div>
+    </div>
+</div>
+
+<!-- =============== RESOURCES SECTION =============== -->
+<div class="resources">
+    <h2>Resources & Highlights</h2>
+
+    <div class="resource-cards">
+        <div class="card">
+            <h3>Open Source Code</h3>
+            <p>Available for developers to explore & modify.</p>
+        </div>
+
+        <div class="card">
+            <h3>Game Tutorials</h3>
+            <p>Step-by-step guide to understand AI snake logic.</p>
+        </div>
+
+        <div class="card">
+            <h3>High Score Tracker</h3>
+            <p>Compete globally & break new records every day.</p>
+        </div>
+    </div>
+</div>
+
+<!-- =============== FAQ SECTION =============== -->
+<div class="faq">
+    <h2>Frequently Asked Questions</h2>
+
+    <details>
+        <summary>What is SnakeAI?</summary>
+        <p>A modern AI-enhanced version of the classic Snake game.</p>
+    </details>
+
+    <details>
+        <summary>How does the AI work?</summary>
+        <p>Adaptive algorithms control the movement logic.</p>
+    </details>
+
+    <details>
+        <summary>Is it free to play?</summary>
+        <p>Yes, completely free.</p>
+    </details>
+
+    <details>
+        <summary>Which devices are supported?</summary>
+        <p>All devices including mobile, tablet, and desktop.</p>
+    </details>
+
+    <details>
+        <summary>Can I contribute?</summary>
+        <p>Yes! Developers can check out the open-source code.</p>
+    </details>
+</div>
+
+{% endblock %}

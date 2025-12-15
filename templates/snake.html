@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hand Controlled Snake</title>
+<style>
+  body { margin:0; padding:0; font-family: Arial, sans-serif; background:#111; color:#fff; display:flex; height:100vh; }
+  #camera-box { width:40%; background:#000; border-right:2px solid #222; display:flex; align-items:center; justify-content:center; position:relative; }
+  #camera { width:95%; border-radius:8px; }
+  #game-box { flex:1; display:flex; align-items:center; justify-content:center; }
+  canvas { background:#000; border:3px solid #444; border-radius:8px; }
+  .hud { position:absolute; left:12px; top:12px; color:#fff; font-weight:600; background: rgba(0,0,0,0.4); padding:6px 10px; border-radius:8px; }
+  .skins { position:absolute; left:12px; bottom:12px; display:flex; gap:8px; }
+  .skin-btn { padding:6px 10px; border-radius:6px; cursor:pointer; border:none; font-weight:600; }
+</style>
+</head>
+<body>
+
+<div id="camera-box">
+  <div class="hud">Show: 1⬆ 2⬇ 3⬅ 4➡</div>
+  <img id="camera" src="/snake_feed" alt="camera stream">
+  <div class="skins">
+    <button class="skin-btn" style="background:#00ff88" onclick="snakeColor='#00ff88'">Green</button>
+    <button class="skin-btn" style="background:#00cfff" onclick="snakeColor='#00cfff'">Neon</button>
+    <button class="skin-btn" style="background:#ff3300" onclick="snakeColor='#ff3300'">Lava</button>
+    <button class="skin-btn" style="background:#cfcfcf; color:#000" onclick="snakeColor='#cfcfcf'">Retro</button>
+  </div>
+</div>
+
+<div id="game-box">
+  <canvas id="snakeCanvas" width="540" height="440"></canvas>
+</div>
+
+<script>
+/* Snake logic (Nokia style)
+   Mapping:
+     gesture 1 -> UP
+     gesture 2 -> DOWN
+     gesture 3 -> LEFT
+     gesture 4 -> RIGHT
+   No diagonal: direction changes only to cardinal.
+   Prevent immediate 180° reversal.
+*/
+const canvas = document.getElementById('snakeCanvas');
+const ctx = canvas.getContext('2d');
+
+const GRID = 20;
+const SPEED_MS = 200; // Nokia-like speed
+let snakeColor = '#00ff88';
+
+let snake = [{x: 260, y: 220}];
+let dir = {x: GRID, y: 0}; // moving right initially
+let pendingDir = null;
+
+// create food aligned to grid
+function randomFood() {
+  return {
+    x: Math.floor(Math.random() * (canvas.width / GRID)) * GRID,
+    y: Math.floor(Math.random() * (canvas.height / GRID)) * GRID
+  };
+}
+let food = randomFood();
+
+function fetchGesture() {
+  fetch('/gesture')
+    .then(r => r.json())
+    .then(data => {
+      const g = data.gesture || 0;
+      // Map gesture -> requested direction
+      // 1: up, 2: down, 3: left, 4: right
+      let newDir = null;
+      if (g === 1) newDir = {x:0, y:-GRID};
+      if (g === 2) newDir = {x:0, y:GRID};
+      if (g === 3) newDir = {x:-GRID, y:0};
+      if (g === 4) newDir = {x:GRID, y:0};
+
+      // Accept direction only if not 180-degree reversal
+      if (newDir) {
+        if (!(newDir.x === -dir.x && newDir.y === -dir.y)) {
+          // queue as pending, applied on next tick
+          pendingDir = newDir;
+        }
+      }
+      // poll frequently
+      setTimeout(fetchGesture, 80);
+    })
+    .catch(err => {
+      // keep polling despite errors
+      setTimeout(fetchGesture, 300);
+    });
+}
+fetchGesture();
+
+function tick() {
+  // apply pending direction atomically (prevents diagonal)
+  if (pendingDir) {
+    // also ensure we don't allow diagonal (pendingDir is cardinal by design)
+    dir = pendingDir;
+    pendingDir = null;
+  }
+
+  // compute new head
+  let head = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
+
+  // wrap-around (classic)
+  if (head.x < 0) head.x = canvas.width - GRID;
+  if (head.x >= canvas.width) head.x = 0;
+  if (head.y < 0) head.y = canvas.height - GRID;
+  if (head.y >= canvas.height) head.y = 0;
+
+  // add head
+  snake.unshift(head);
+
+  // check food
+  if (head.x === food.x && head.y === food.y) {
+    // grow - don't pop tail
+    food = randomFood();
+  } else {
+    snake.pop();
+  }
+
+  // self collision -> reset
+  for (let i=1;i<snake.length;i++){
+    if (snake[i].x === head.x && snake[i].y === head.y) {
+      snake = [{x:260, y:220}];
+      dir = {x:GRID, y:0};
+      pendingDir = null;
+      food = randomFood();
+      break;
+    }
+  }
+
+  draw();
+}
+
+function draw() {
+  // clear
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  // draw food
+  ctx.fillStyle = 'orange';
+  ctx.fillRect(food.x, food.y, GRID, GRID);
+
+  // draw snake
+  ctx.fillStyle = snakeColor;
+  for (let seg of snake) {
+    ctx.fillRect(seg.x, seg.y, GRID, GRID);
+  }
+
+  // HUD
+  ctx.fillStyle = '#fff';
+  ctx.font = '14px Arial';
+  ctx.fillText('Score: ' + (snake.length - 1), 10, 16);
+}
+
+// start loop
+setInterval(tick, SPEED_MS);
+</script>
+
+</body>
+</html>
